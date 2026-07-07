@@ -1,0 +1,89 @@
+# Aircraft External Damage Scanner — demo configuration.
+# This single file drives the whole pipeline (requirement F8).
+# Validated by scanner.config.AppConfig (pydantic).
+
+model:
+  # name/version are stamped into every findings report (report contract 6.2).
+  name: "yolo11s-defect"
+  version: "0.3.0"
+  # Path to model weights. If null or the file is missing, the pipeline falls
+  # back to the dependency-free MockDetector so the plumbing still runs.
+  weights: null
+  device: "auto"            # auto | cpu | cuda | cuda:0 ...
+  imgsz: 640                # square model input (letterboxed to this)
+  conf_threshold: 0.35      # tuned for recall — humans dismiss FPs in the UI
+  iou_threshold: 0.45       # NMS IoU
+  # Classes are config-driven (F3). Order defines the integer class ids.
+  classes:
+    - dent
+    - scratch
+    - crack
+    - paint_peel
+    - missing_rivet
+    - corrosion
+    - burn_mark
+
+ingest:
+  sample_fps: 2.0           # scan rate (F2); source decoded at native fps
+  max_frames: null          # null = no cap; integer to limit a run
+  queue_size: 64            # bounded frame queue (RAM budget, N-req on 16 GB)
+
+preprocess:
+  clahe: false              # contrast enhancement for poorly lit footage
+  clahe_clip_limit: 2.0
+  clahe_grid: 8
+
+postprocess:
+  # Cross-frame dedup (F4): detections in nearby frames with IoU above this,
+  # same class, merge into one finding keeping the best-confidence crop.
+  dedup_iou: 0.5
+  dedup_max_gap_frames: 5   # frames a finding may "disappear" before it closes
+  # Severity heuristic (F5): severity = f(class_weight * area_ratio * confidence)
+  severity:
+    # Per-class weight — some defect classes are intrinsically more serious.
+    class_weights:
+      crack: 1.0
+      corrosion: 0.9
+      missing_rivet: 0.8
+      burn_mark: 0.8
+      dent: 0.6
+      paint_peel: 0.4
+      scratch: 0.3
+    # Score = class_weight * sqrt(area_ratio) * confidence, bucketed by:
+    thresholds:
+      medium: 0.15
+      high: 0.35
+
+report:
+  out_dir: "reports"
+  evidence_dir: "evidence"
+  # DEMO watermark (risk mitigation, TDD §10) — stamped on every report.
+  disclaimer: "DEMO — NOT FOR MAINTENANCE DECISIONS"
+
+store:
+  db_path: "scans.db"
+
+# Maintenance RAG Engine (TDD §4.1.8, Component 8). Retrieval-augmented repair
+# guidance for findings. Defaults run fully offline (N1) with no extra deps;
+# the sentence-transformers / faiss / ollama options are opt-in accelerators.
+rag:
+  enabled: true
+  corpus_dir: "data/maintenance_corpus"   # ingested manuals (SRM / AC 43.13-1B)
+  index_path: "rag_index/index"           # built by: python -m scanner rag-ingest
+  trigger_severities: ["high"]            # which findings get guidance on save
+  use_zone_hint: true                     # enrich query with bbox→zone label
+
+  chunk_size: 800                         # RecursiveCharacterTextSplitter
+  chunk_overlap: 120
+
+  embedder: "hashing"                     # hashing (offline) | sentence-transformers
+  embedding_dim: 512
+  st_model: "all-MiniLM-L6-v2"
+
+  vector_store: "numpy"                   # numpy (offline) | faiss
+  top_k: 4
+
+  generator: "extractive"                 # extractive (offline) | ollama | auto
+  ollama_model: "llama3.2:3b"
+  ollama_host: "http://localhost:11434"
+  ollama_timeout: 30.0

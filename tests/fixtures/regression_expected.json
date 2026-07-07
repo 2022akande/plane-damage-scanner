@@ -1,0 +1,329 @@
+{
+  "seed": 42,
+  "count": 50,
+  "frame_count": 50,
+  "findings": [
+    {
+      "id": "f-0000",
+      "class": "missing_rivet",
+      "severity": "low",
+      "confidence": 0.7412,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0001",
+      "class": "scratch",
+      "severity": "low",
+      "confidence": 0.7917,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0002",
+      "class": "scratch",
+      "severity": "low",
+      "confidence": 0.585,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0003",
+      "class": "scratch",
+      "severity": "low",
+      "confidence": 0.8296,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0004",
+      "class": "missing_rivet",
+      "severity": "low",
+      "confidence": 0.3874,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0005",
+      "class": "missing_rivet",
+      "severity": "low",
+      "confidence": 0.8225,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0006",
+      "class": "dent",
+      "severity": "low",
+      "confidence": 0.5621,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0007",
+      "class": "corrosion",
+      "severity": "low",
+      "confidence": 0.4147,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0008",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.8413,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0009",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.5162,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0010",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.6638,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0011",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.8579,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0012",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.7731,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0013",
+      "class": "dent",
+      "severity": "low",
+      "confidence": 0.6908,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0014",
+      "class": "scratch",
+      "severity": "low",
+      "confidence": 0.9036,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0015",
+      "class": "corrosion",
+      "severity": "low",
+      "confidence": 0.3689,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0016",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.7252,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0017",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.5037,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0018",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.5435,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0019",
+      "class": "missing_rivet",
+      "severity": "low",
+      "confidence": 0.6437,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0020",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.3648,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0021",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.7303,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0022",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.4254,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0023",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.5683,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0024",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.3514,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0025",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.4412,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0026",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.4003,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0027",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.8407,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0028",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.7705,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0029",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.7455,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0030",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.6479,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0031",
+      "class": "burn_mark",
+      "severity": "low",
+      "confidence": 0.7322,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0032",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.5023,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0033",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.5287,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0034",
+      "class": "scratch",
+      "severity": "low",
+      "confidence": 0.3628,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0035",
+      "class": "corrosion",
+      "severity": "low",
+      "confidence": 0.6731,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0036",
+      "class": "scratch",
+      "severity": "low",
+      "confidence": 0.9204,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0037",
+      "class": "dent",
+      "severity": "low",
+      "confidence": 0.7129,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0038",
+      "class": "corrosion",
+      "severity": "low",
+      "confidence": 0.81,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0039",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.4462,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0040",
+      "class": "paint_peel",
+      "severity": "low",
+      "confidence": 0.895,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0041",
+      "class": "missing_rivet",
+      "severity": "low",
+      "confidence": 0.822,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0042",
+      "class": "missing_rivet",
+      "severity": "low",
+      "confidence": 0.6729,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0043",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.5749,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0044",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.6703,
+      "detection_count": 1
+    },
+    {
+      "id": "f-0045",
+      "class": "crack",
+      "severity": "low",
+      "confidence": 0.5011,
+      "detection_count": 1
+    }
+  ]
+}

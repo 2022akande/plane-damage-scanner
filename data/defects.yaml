@@ -1,0 +1,30 @@
+# Ultralytics-format dataset config for fine-tuning (TDD §6.1 `scanner train`).
+# Milestone M2: proxy datasets are unified into one YOLO-format dataset under
+# this root with train/val/test split manifests. Paths are relative to `path`.
+#
+# The class list MUST match model.classes in configs/demo.yaml (same order /
+# same integer ids) so the trained weights line up with the inference config.
+
+path: data/defects          # dataset root (not committed; assembled by tools/)
+train: images/train
+val: images/val
+test: images/test
+
+# names: integer id -> class name
+names:
+  0: dent
+  1: scratch
+  2: crack
+  3: paint_peel
+  4: missing_rivet
+  5: corrosion
+  6: burn_mark
+
+# --- Provenance / assembly notes (M2) -------------------------------------
+# Proxy sources, in descending order of preference (TDD §2):
+#   1. Public aircraft skin-defect sets (Roboflow Universe, Kaggle).
+#   2. General surface-defect sets (NEU-DET, DAGM 2007) for pre-train/augment.
+#   3. Synthetic augmentation: defect crops composited onto clean fuselage.
+#   4. Stock walkaround/taxi footage as clean negatives + demo positives.
+# Rare classes (crack, burn_mark) may be merged rather than trained on <100
+# examples (TDD §5.1). Record the actual merge in tools/build_dataset.py.

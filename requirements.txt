@@ -1,0 +1,38 @@
+# Aircraft External Damage Scanner — demo dependencies
+# Pinned for reproducibility (N5). Python 3.11+ recommended.
+
+# --- Core pipeline (required) ---
+numpy>=1.26,<3
+pydantic>=2.6,<3
+PyYAML>=6.0,<7
+Jinja2>=3.1,<4
+
+# --- Vision / IO (required for real video + drawing) ---
+# opencv-python provides cv2. Headless variant is fine on a server.
+opencv-python>=4.9,<5
+
+# --- Detector (required for the real YOLO path; the mock detector needs none) ---
+# Ultralytics pulls in torch. Install the CUDA build of torch separately on the
+# target machine (GTX 1660 SUPER, Turing) per README; AGPL — see TDD decision D2.
+ultralytics>=8.1,<9
+
+# --- Review UI ---
+streamlit>=1.31,<2
+
+# --- Maintenance RAG Engine (TDD §4.1.8, Component 8) ---
+# REQUIRED for RAG: HTTP client for the optional local Ollama LLM. The default
+# offline path (hashing embedder + numpy store + extractive generator) needs
+# nothing beyond numpy, already pinned above.
+requests>=2.31,<3
+# OPTIONAL accelerators — uncomment to enable the corresponding config options:
+#   rag.vector_store: faiss
+# faiss-cpu>=1.8,<2
+#   rag.embedder: sentence-transformers
+# sentence-transformers>=2.6,<4
+#   PDF corpus ingestion (data/maintenance_corpus/*.pdf)
+# pypdf>=4.0,<6
+# Local LLM generation (rag.generator: ollama|auto) runs via the Ollama app,
+# not a pip package: https://ollama.com  (e.g. `ollama pull llama3.2:3b`).
+
+# --- Dev / test ---
+pytest>=8.0,<10

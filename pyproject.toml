@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "damage-scanner"
+version = "0.3.0"
+description = "Aircraft external damage scanner — offline demo pipeline (see docs/TDD.md)"
+authors = [{ name = "Edward Akande" }]
+requires-python = ">=3.11"
+readme = "README.md"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["scanner*"]
+
+[project.scripts]
+scanner = "scanner.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

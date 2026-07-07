@@ -1,0 +1,34 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# --- Secrets / local env ---
+.env.local
+.env
+
+# --- Runtime artifacts (TDD §4: SQLite store, reports, evidence) ---
+scans.db
+scans.db-*
+reports/
+evidence/
+
+# --- Datasets & model weights (assembled/trained locally, not committed) ---
+data/defects/
+*.pt
+runs/
+
+# --- RAG vector index (built locally from the corpus; TDD §4.1.8) ---
+rag_index/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
